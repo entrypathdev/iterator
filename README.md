@@ -1,12 +1,29 @@
-# Iterator
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg">
+    <img src=".github/logo-light.svg" alt="" width="72" height="72">
+  </picture>
+</p>
 
-Review playlists that run inside your app on the dev server. A coding agent
-writes one beside its change; Iterator walks the reviewer through each step in
-the real app, rings the thing to look at, and sends their verdicts back to the
-agent as a file.
+<h1 align="center">Iterator</h1>
+
+<p align="center">Review playlists that run inside your app on the dev server.</p>
+
+A coding agent writes a playlist beside its change. Iterator walks the
+reviewer through each step in the real app, rings the thing to look at, and
+sends their verdicts back to the agent as a file.
 
 It only shows up when there's something to review, it never ships in a build,
 and it has no runtime dependencies.
+
+<p align="center">
+  <img src="screenshots/desktop-step1.png" alt="A step in progress: the status filter is ringed in the app, and the card says what to try, what to expect, and how it looked before" width="100%">
+</p>
+
+<p align="center">
+  <img src="screenshots/desktop-sent.png" alt="The recap after sending: each step's verdict, the reviewer's notes, and the Markdown the agent receives" width="75%">
+  <img src="screenshots/phone-step.png" alt="The same step on a phone, as a bottom sheet" width="21.7%">
+</p>
 
 ## Set up
 
