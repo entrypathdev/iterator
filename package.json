@@ -1,6 +1,6 @@
 {
   "name": "@entrypath/iterator",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Agent-prepared review playlists that run inside your app on the dev server.",
   "keywords": [
     "vite",
