@@ -1,0 +1,60 @@
+{
+  "name": "iterator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent-prepared review playlists that run inside your app on the dev server.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/runtime/index.d.ts",
+      "default": "./dist/runtime/index.js"
+    },
+    "./auto": {
+      "types": "./dist/runtime/auto.d.ts",
+      "default": "./dist/runtime/auto.js"
+    },
+    "./vite": {
+      "types": "./dist/vite/index.d.ts",
+      "default": "./dist/vite/index.js"
+    },
+    "./playlist": {
+      "types": "./dist/shared/playlist.d.ts",
+      "default": "./dist/shared/playlist.js"
+    },
+    "./schema/playlist.v1.json": "./schema/playlist.v1.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "iterator": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "docs"
+  ],
+  "scripts": {
+    "example": "vite examples/larkspur",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test 'test/**/*.test.ts'",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli/index.js",
+    "validate:example": "node src/cli/index.ts validate examples/larkspur/.iterator",
+    "check": "bun run typecheck && bun run test && bun run validate:example"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "peerDependencies": {
+    "vite": ">=6"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  }
+}

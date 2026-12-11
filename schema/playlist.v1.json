@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Iterator playlist",
+  "description": "A review playlist an agent writes beside its change, as .iterator/<id>.json.",
+  "type": "object",
+  "required": ["id", "title", "version", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": "iterator.playlist/v1" },
+    "id": {
+      "description": "Matches the file name. Lower case letters, digits, dots, dashes, underscores.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "version": {
+      "type": "object",
+      "required": ["rev"],
+      "additionalProperties": false,
+      "properties": {
+        "rev": { "description": "Bump on every revision. Feedback is keyed by it.", "type": "integer", "minimum": 1 },
+        "commit": { "type": "string", "minLength": 1 },
+        "branch": { "type": "string", "minLength": 1 },
+        "preparedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "instructions", "expected"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Stable across revisions, e.g. orders.bulk-dispatch.",
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "route": {
+            "description": "Path the step happens on, e.g. /orders. Use #/orders for hash routers.",
+            "type": "string",
+            "pattern": "^[/#]"
+          },
+          "target": {
+            "description": "CSS selector for the element to ring. Prefer [data-testid=\"...\"].",
+            "type": "string",
+            "minLength": 1
+          },
+          "instructions": {
+            "description": "One action per item. Supports **bold**, *italic* and `code`.",
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "expected": { "description": "What should happen. Same inline formatting.", "type": "string", "minLength": 1 },
+          "before": { "description": "Screenshot of how it looked before, relative to the .iterator folder.", "type": "string", "minLength": 1 },
+          "beforeFocus": { "description": "CSS object-position for the thumbnail, e.g. center.", "type": "string", "minLength": 1 },
+          "files": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    }
+  }
+}
