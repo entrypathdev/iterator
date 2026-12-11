@@ -17,6 +17,52 @@ Iterator does that prep for you. Alongside its change, the agent writes a playli
   <img src="screenshots/desktop-step1.png" alt="A step in progress: the status filter is ringed in the app, and the card shows what to try, what to expect, and a before screenshot" width="100%">
 </p>
 
+## Setup
+
+Tell your agent:
+
+```text
+Set up Iterator in this project: https://raw.githubusercontent.com/entrypathdev/iterator/main/skills/iterator/setup.md
+```
+
+It installs the package, adds the Vite plugin, hooks Iterator into your router and installs the Iterator skill.
+
+To do it by hand instead, you need Node 22.18+ and Vite 6+.
+
+```sh
+npm install -D @entrypath/iterator
+```
+
+```ts
+// vite.config.ts
+import { defineConfig } from 'vite';
+import iterator from '@entrypath/iterator/vite';
+
+export default defineConfig({
+  plugins: [iterator()],
+});
+```
+
+Add `.iterator/` to `.gitignore`, then give your agent the skill:
+
+```sh
+npx skills add entrypathdev/iterator
+```
+
+### Plugin options
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `dir` | `.iterator` | Playlist folder, relative to the Vite root. |
+| `inject` | `true` | Loads Iterator via Vite's dev client on every page. Set `false` to load it yourself with `if (import.meta.env.DEV) import('virtual:iterator')`. |
+| `appUrl` | Vite server URL | Base URL for review links printed in the terminal. Set this to your app URL, such as `process.env.APP_URL`, when a backend serves the pages. |
+
+### Backend-rendered apps
+
+The plugin hooks into Vite's dev client, so it loads on any page that includes `@vite/client`, including pages rendered by Laravel, Rails, or Django.
+
+Iterator fetches playlists and posts feedback to `/__iterator` on the Vite server origin. Add the page's origin to Vite's `server.cors`. Recent versions of `laravel-vite-plugin` allow `APP_URL` by default.
+
 ## How a review runs
 
 1. The agent writes `.iterator/<id>.json` and checks it with `npx iterator validate`.
@@ -36,40 +82,6 @@ Iterator mounts the overlay only when one of these holds:
 - The tab has a review in progress in `sessionStorage`.
 - The dev server has a valid playlist with no feedback for its current `rev`, and the reviewer has not dismissed that `rev`.
 - The page provides an inline playlist.
-
-## Setup
-
-Requires Node 22.18+ and Vite 6+.
-
-```sh
-npm install -D @entrypath/iterator
-```
-
-```ts
-// vite.config.ts
-import { defineConfig } from 'vite';
-import iterator from '@entrypath/iterator/vite';
-
-export default defineConfig({
-  plugins: [iterator()],
-});
-```
-
-Add `.iterator/` to `.gitignore`, and point `AGENTS.md` or `CLAUDE.md` at [`docs/agents.md`](docs/agents.md), installed at `node_modules/@entrypath/iterator/docs/agents.md`.
-
-### Plugin options
-
-| Option | Default | Description |
-| --- | --- | --- |
-| `dir` | `.iterator` | Playlist folder, relative to the Vite root. |
-| `inject` | `true` | Loads Iterator via Vite's dev client on every page. Set `false` to load it yourself with `if (import.meta.env.DEV) import('virtual:iterator')`. |
-| `appUrl` | Vite server URL | Base URL for review links printed in the terminal. Set this to your app URL, such as `process.env.APP_URL`, when a backend serves the pages. |
-
-### Backend-rendered apps
-
-The plugin hooks into Vite's dev client, so it loads on any page that includes `@vite/client`, including pages rendered by Laravel, Rails, or Django.
-
-Iterator fetches playlists and posts feedback to `/__iterator` on the Vite server origin. Add the page's origin to Vite's `server.cors`. Recent versions of `laravel-vite-plugin` allow `APP_URL` by default.
 
 ## Writing playlists
 
@@ -114,7 +126,7 @@ Rules:
 - `instructions` and `expected` support `**bold**`, `*italic*`, and `` `code` ``. HTML is escaped.
 - `before` is a path relative to `.iterator/` (`.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, or `.avif`, served at `/__iterator/files/`), an absolute URL, or a rooted path. `beforeFocus` sets CSS `object-position` on the thumbnail; the default is `left top`.
 
-Agent instructions are in [`docs/agents.md`](docs/agents.md). The JSON Schema is in [`schema/playlist.v1.json`](schema/playlist.v1.json).
+The agent's instructions are the Iterator skill in [`skills/iterator/SKILL.md`](skills/iterator/SKILL.md). The JSON Schema is in [`schema/playlist.v1.json`](schema/playlist.v1.json).
 
 ### Feedback format
 
@@ -214,7 +226,7 @@ src/vite/      dev-server Vite plugin and /__iterator middleware
 src/cli/       iterator validate and status commands
 test/          unit tests (node --test)
 schema/        JSON Schema for playlists
-docs/          authoring instructions for coding agents
+skills/        the Iterator agent skill and its setup steps
 examples/      Larkspur demo app
 screenshots/   desktop and phone captures of Larkspur
 mockup/        original static design mock-up, kept for reference

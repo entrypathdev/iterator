@@ -1,12 +1,16 @@
-# Iterator: instructions for coding agents
+---
+name: iterator
+description: Hand a UI change to a person to check in the running app, using an Iterator review playlist, then act on their feedback. Use after finishing a UI change in a project with @entrypath/iterator or a .iterator/ folder, when asked to prepare a review, when new files appear in .iterator/feedback/, or when asked to set Iterator up.
+---
+
+# Iterator
 
 When you finish a change that a person should try in the running app, write a
 review playlist. The dev server picks it up, walks the reviewer through it step
 by step, and writes their verdicts back to a file for you to read.
 
-Copy this file's location into your project's agent instructions (`AGENTS.md`,
-`CLAUDE.md`) so you find it next time:
-`node_modules/@entrypath/iterator/docs/agents.md`.
+If the project doesn't have `@entrypath/iterator` installed yet, or you were
+asked to set it up, follow [setup.md](setup.md) first.
 
 ## 1. Write the playlist
 
