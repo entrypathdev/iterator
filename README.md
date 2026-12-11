@@ -9,9 +9,9 @@
 
 <p align="center">Review playlists that run inside your app on the dev server.</p>
 
-A coding agent writes a JSON playlist of steps into `.iterator/`. On the Vite dev server, Iterator mounts a Shadow DOM overlay that moves through each step in the app and rings its target element. Verdicts and notes are written back to `.iterator/feedback/` as Markdown and JSON for the agent to read.
+Even when you're happy letting a coding agent write the code, sometimes you want to check what it changed yourself, in the browser. Normally that's a bit of a faff. You have to work out what it touched and hunt around the app to test it, then describe whatever's broken back in chat, stuff like "the button on the orders page disappears too fast".
 
-The runtime has no dependencies. The Vite plugin applies to `serve` only and is excluded from builds.
+Iterator does that prep for you. Alongside its change, the agent writes a playlist of steps: a page, an element, what to try and what should happen, plus a before screenshot if it took one. You walk through them in the app and approve each step or ask for changes with a note. Hit send and the agent gets one Markdown and JSON report with every verdict and note, so it can fix what you flagged and bump the revision.
 
 <p align="center">
   <img src="screenshots/desktop-step1.png" alt="A step in progress: the status filter is ringed in the app, and the card shows what to try, what to expect, and a before screenshot" width="100%">
