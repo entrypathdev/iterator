@@ -1,10 +1,17 @@
 {
   "name": "@entrypath/iterator",
   "version": "0.1.0",
-  "private": true,
   "description": "Agent-prepared review playlists that run inside your app on the dev server.",
+  "keywords": [
+    "vite",
+    "vite-plugin",
+    "code-review",
+    "coding-agents",
+    "ai-agents",
+    "review"
+  ],
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/entrypathdev/iterator.git"
@@ -48,7 +55,8 @@
     "test": "node --test 'test/**/*.test.ts'",
     "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli/index.js",
     "validate:example": "node src/cli/index.ts validate examples/larkspur/.iterator",
-    "check": "bun run typecheck && bun run test && bun run validate:example"
+    "check": "bun run typecheck && bun run test && bun run validate:example",
+    "prepublishOnly": "bun run check && bun run build"
   },
   "devDependencies": {
     "@types/node": "^22.18.0",

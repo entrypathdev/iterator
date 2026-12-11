@@ -219,3 +219,16 @@ examples/      Larkspur demo app
 screenshots/   desktop and phone captures of Larkspur
 mockup/        original static design mock-up, kept for reference
 ```
+
+### Releasing
+
+```sh
+npm version minor          # or patch, major, prerelease --preid beta
+git push --follow-tags
+```
+
+The tag triggers the Release workflow, which checks, builds and publishes to npm, then creates a GitHub release with generated notes. Tags with a pre-release suffix such as `v0.2.0-beta.0` publish under the `next` dist-tag.
+
+## Licence
+
+[MIT](LICENSE)
