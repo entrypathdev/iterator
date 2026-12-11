@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-// In your app: import iterator from 'iterator/vite';
+// In your app: import iterator from '@entrypath/iterator/vite';
 import iterator from '../../src/vite/index.ts';
 
 export default defineConfig({

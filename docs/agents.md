@@ -6,7 +6,7 @@ by step, and writes their verdicts back to a file for you to read.
 
 Copy this file's location into your project's agent instructions (`AGENTS.md`,
 `CLAUDE.md`) so you find it next time:
-`node_modules/iterator/docs/agents.md`.
+`node_modules/@entrypath/iterator/docs/agents.md`.
 
 ## 1. Write the playlist
 
@@ -14,7 +14,7 @@ Save it as `.iterator/<id>.json` in the Vite root (next to `vite.config.*`).
 
 ```json
 {
-  "$schema": "../node_modules/iterator/schema/playlist.v1.json",
+  "$schema": "../node_modules/@entrypath/iterator/schema/playlist.v1.json",
   "format": "iterator.playlist/v1",
   "id": "order-dispatch",
   "title": "Order dispatch improvements",

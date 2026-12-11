@@ -3,12 +3,18 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "iterator",
+      "name": "@entrypath/iterator",
       "devDependencies": {
         "@types/node": "^22.18.0",
         "typescript": "^7.0.2",
         "vite": "^8.4.2",
       },
+      "peerDependencies": {
+        "vite": ">=6",
+      },
+      "optionalPeers": [
+        "vite",
+      ],
     },
   },
   "packages": {

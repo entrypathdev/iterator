@@ -1,10 +1,16 @@
 {
-  "name": "iterator",
+  "name": "@entrypath/iterator",
   "version": "0.1.0",
   "private": true,
   "description": "Agent-prepared review playlists that run inside your app on the dev server.",
   "type": "module",
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/entrypathdev/iterator.git"
+  },
+  "homepage": "https://github.com/entrypathdev/iterator#readme",
+  "bugs": "https://github.com/entrypathdev/iterator/issues",
   "engines": {
     "node": ">=22.18"
   },
@@ -56,5 +62,8 @@
     "vite": {
       "optional": true
     }
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
