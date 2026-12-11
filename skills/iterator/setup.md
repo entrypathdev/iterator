@@ -100,7 +100,7 @@ add `import type {} from '@entrypath/iterator';` to the file to type
 ## 6. Clear a sticky header
 
 If the app has a fixed or sticky top bar, set its height on `:root` in the
-app's global CSS so Iterator keeps its labels clear of it:
+app's global CSS so Iterator keeps targets clear of it:
 
 ```css
 :root { --iterator-offset-top: 64px; }

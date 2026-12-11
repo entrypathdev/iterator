@@ -45,3 +45,12 @@ test('never scrolls past the ends of the page', () => {
   const { dy } = arrival('br', W, H, rect(284, 60, 1100, 60), { ...vp, scrollUp: 0, scrollDown: 0 });
   assert.equal(dy, 0);
 });
+
+test('targets are kept below a sticky header', () => {
+  // A wide target 20px from the top, under a 64px header, with the page able to scroll up.
+  const r = rect(284, 20, 1100, 40);
+  const { dy } = arrival('br', W, H, r, { ...vp, scrollUp: 500, top: 64 });
+  assert.ok(r.top - dy >= 64 + 16, `target top ${r.top - dy} is under the header`);
+  // Without a header the same target is already in view.
+  assert.equal(arrival('br', W, H, r, { ...vp, scrollUp: 500 }).dy, 0);
+});

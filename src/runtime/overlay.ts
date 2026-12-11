@@ -141,7 +141,7 @@ export function mountOverlay(P: Playlist, opts: OverlayOptions = {}): Overlay {
   const corner = () => (card.dataset.corner || 'br') as Corner;
   const viewport = (): Viewport => {
     const se = document.scrollingElement || document.documentElement;
-    return { width: innerWidth, height: innerHeight, scrollUp: se.scrollTop, scrollDown: se.scrollHeight - innerHeight - se.scrollTop };
+    return { width: innerWidth, height: innerHeight, scrollUp: se.scrollTop, scrollDown: se.scrollHeight - innerHeight - se.scrollTop, top: ui.offsetTop };
   };
 
   // ------------------------------------------------------------------ views

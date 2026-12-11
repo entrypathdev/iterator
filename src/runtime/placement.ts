@@ -24,6 +24,8 @@ export interface Viewport {
   /** How far the page can scroll up (scrollTop) and down from here. */
   scrollUp: number;
   scrollDown: number;
+  /** Height covered by the app's sticky header (--iterator-offset-top). */
+  top?: number;
 }
 
 export const EDGE = 16;  // gap between the card and the viewport edge
@@ -78,10 +80,11 @@ export function arrival(current: Corner, w: number, h: number, r0: Rect, vp: Vie
   const side = [current, flipH(current)].find((k) => clearSideways(spot(k, w, h, vp), r0)) || current;
   // Then above or below: whichever keeps the card out of the target's row for
   // the shortest scroll, with the target in the space beside the card.
+  const top = (vp.top ?? 0) + EDGE; // targets stay below a sticky header
   let best: { corner: Corner; dy: number } | null = null;
   for (const c of [side, flipV(side)]) {
     const a = spot(c, w, h, vp);
-    const lo = c[0] === 't' ? a.y + a.h + ROOM : EDGE;
+    const lo = c[0] === 't' ? Math.max(a.y + a.h + ROOM, top) : top;
     const hi = c[0] === 'b' ? a.y - ROOM : vp.height - EDGE;
     if (hi - lo < r0.height) continue;
     const dy = scrollDelta(r0, lo, hi, vp, force);
@@ -89,7 +92,7 @@ export function arrival(current: Corner, w: number, h: number, r0: Rect, vp: Vie
   }
   if (best) return best;
   // No room for both: the target matters more than its row.
-  const dy = scrollDelta(r0, EDGE, vp.height - EDGE, vp, force);
+  const dy = scrollDelta(r0, top, vp.height - EDGE, vp, force);
   const r = shift(r0, dy);
   const corner = [side, flipV(side), flipH(side), flipV(flipH(side))]
     .map((c): [Corner, number] => [c, hits(spot(c, w, h, vp), r, ROOM)])

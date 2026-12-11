@@ -177,7 +177,7 @@ window.addEventListener('iterator:navigate', (e) => {
 
 Iterator tracks route changes via `popstate`, `hashchange`, and `location.href` checks. Path comparisons ignore trailing slashes and query strings.
 
-If your app has a sticky top bar, set `--iterator-offset-top` on `:root` to its pixel height, such as `64px`. Iterator reads this value when placing the step tag near the top edge and checking whether a target has scrolled above the viewport. On narrow viewports it also adds this clearance when scrolling a target into view.
+If your app has a sticky top bar, set `--iterator-offset-top` on `:root` to its pixel height, such as `64px`. Iterator then scrolls targets into view below the bar and keeps the step tag clear of it.
 
 ## CLI
 
